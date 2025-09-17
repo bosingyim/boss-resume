@@ -134,37 +134,142 @@ export default function App() {
           Front End Developer & UI/UX Designer
         </h1>
         <p className="text-lg md:text-xl text-purple-300 mt-2">
-          “Crafting intuitive designs with seamless code integration.”
+          "Crafting intuitive designs with seamless code integration."
         </p>
       </header>
 
       {/* Bento Grid Main */}
-      <main className="max-w-[1400px] mx-auto px-2 sm:px-3 lg:px-4 grid gap-4 auto-rows-[minmax(300px,auto)] sm:grid-cols-1 lg:grid-cols-2">
+      <main className="max-w-[1400px] mx-auto px-2 sm:px-3 lg:px-4 grid gap-4 auto-rows-[minmax(400px,auto)] sm:grid-cols-1 lg:grid-cols-2">
+        
         {/* Radar Section */}
-        <section header id="about" className="bg-gray-900/80 rounded-2xl p-6 shadow-lg hover:shadow-teal-500/30 transition">
-          <h2 className="text-2xl font-semibold mb-3 text-teal-300">
-            Where Design, Technology, and Usability Converge
-          </h2>
-          <p className="text-gray-300 leading-relaxed">
-            My approach to web development is driven by a fusion of design
-            aesthetics, visual effects, and seamless user experience, ensuring
-            efficiency, accessibility, and universal usability for all users.
-          </p>
+        <section id="about" className="bg-gray-900/80 rounded-2xl p-6 shadow-lg hover:shadow-teal-500/30 transition relative overflow-hidden">
+          <div className="relative z-10">
+            <h2 className="text-2xl font-semibold mb-6 text-teal-300">
+              Where Design, Technology, and Usability Converge
+            </h2>
+            <p className="text-gray-300 leading-relaxed mb-6">
+              My approach to web development is driven by a fusion of design
+              aesthetics, visual effects, and seamless user experience, ensuring
+              efficiency, accessibility, and universal usability for all users.
+            </p>
+          </div>
+
+          {/* Radar Animation */}
+          <div className="absolute bottom-0 left-0 right-0 flex items-end justify-center opacity-30">
+            <div className="relative w-full h-48">
+              {/* ครึ่งวงกลม */}
+              {[1, 2, 3, 4].map((i) => (
+                <div
+                  key={i}
+                  className="absolute border-t border-l border-r border-teal-400 rounded-t-full animate-pulse"
+                  style={{
+                    width: `${i * 80}px`,
+                    height: `${i * 40}px`,
+                    bottom: '0',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    animationDelay: `${i * 0.5}s`,
+                    animationDuration: '3s'
+                  }}
+                />
+              ))}
+              
+              {/* ไม้ปัดฝน Radar */}
+              <div className="absolute bottom-0 left-1/2 w-80 h-60 -translate-x-1/2">
+                <div 
+                  className="absolute bottom-0 left-1/2 w-1 h-40 bg-gradient-to-t from-teal-400 to-transparent origin-bottom"
+                  style={{
+                    animation: 'sweep 4s linear infinite',
+                    transformOrigin: 'bottom center'
+                  }}
+                />
+              </div>
+
+              {/* จุด Radar */}
+              <div className="absolute bottom-4 left-1/4 w-2 h-2 bg-teal-400 rounded-full animate-ping" />
+              <div className="absolute bottom-8 right-1/3 w-2 h-2 bg-green-400 rounded-full animate-ping" style={{ animationDelay: '1s' }} />
+              <div className="absolute bottom-12 left-1/3 w-2 h-2 bg-blue-400 rounded-full animate-ping" style={{ animationDelay: '2s' }} />
+              
+              {/* Labels */}
+              <div className="absolute bottom-6 left-1/4 text-xs text-teal-400 -translate-x-1/2">Performance</div>
+              <div className="absolute bottom-10 right-1/3 text-xs text-green-400 translate-x-1/2">Security</div>
+              <div className="absolute bottom-14 left-1/3 text-xs text-blue-400 -translate-x-1/2">Usability</div>
+            </div>
+          </div>
+
+          <style jsx>{`
+            @keyframes sweep {
+              0% { transform: rotate(-90deg); }
+              100% { transform: rotate(90deg); }
+            }
+          `}</style>
         </section>
 
         {/* Tech Stack Section */}
-        <section header id="home" className="bg-gray-900/80 rounded-2xl p-6 shadow-lg hover:shadow-teal-500/30 transition">
-          <h2 className="text-2xl font-semibold mb-3 text-teal-300">
+        <section id="about" className="bg-gray-900/80 rounded-2xl p-6 shadow-lg hover:shadow-teal-500/30 transition relative">
+          <h2 className="text-2xl font-semibold mb-6 text-teal-300">
             My Tech Stack
           </h2>
-          <p className="text-gray-300 leading-relaxed">
-            The tools and technologies I use to build efficient and user-friendly
-            websites.
+          <p className="text-gray-300 leading-relaxed mb-6">
+            The tools and technologies I use to build efficient and user-friendly websites.
           </p>
+
+          {/* Tech Stack รายการ */}
+          <div className="space-y-4">
+            <div className="flex gap-2 mb-4">
+              <button className="px-4 py-2 bg-teal-600 text-white text-sm rounded-lg">Full Stack</button>
+              <button className="px-4 py-2 bg-gray-700 text-gray-300 text-sm rounded-lg hover:bg-gray-600 transition">Design Stack</button>
+              <button className="px-4 py-2 bg-gray-700 text-gray-300 text-sm rounded-lg hover:bg-gray-600 transition">Learning Stack</button>
+            </div>
+
+            {/* Tech Grid */}
+            <div className="grid grid-cols-5 gap-2">
+              {/* 1 */}
+              <div className="col-span-2 h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-sm text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                Tailwind
+              </div>
+              <div className="h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-xs text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                ThreeJS
+              </div>
+              <div className="col-span-2 h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-sm text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                NuxtJs
+              </div>
+
+              {/* 2 */}
+              <div className="h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-xs text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                Storybook
+              </div>
+              <div className="h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-xs text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                UnoCSS
+              </div>
+              <div className="h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-xs text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                VueJs
+              </div>
+              <div className="col-span-2 h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-sm text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                AWS
+              </div>
+
+              {/*3 */}
+              <div className="col-span-2 h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-sm text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                Express
+              </div>
+              <div className="h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-xs text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                Strapi
+              </div>
+              <div className="col-span-2 h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-sm text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                MongoDB
+              </div>
+
+              {/* 4 */}
+              <div className="col-span-5 h-12 rounded border border-gray-600 bg-gray-800/50 flex items-center justify-center text-lg text-gray-300 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-400/30 transition-all cursor-pointer">
+                Javascript
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Portfolio Section */}
-        <section header id="portfolio" className="bg-gray-900/80 rounded-2xl p-6 shadow-lg hover:shadow-teal-500/30 transition sm:col-span-1 lg:col-span-2">
+        <section id="portfolio" className="bg-gray-900/80 rounded-2xl p-6 shadow-lg hover:shadow-teal-500/30 transition sm:col-span-1 lg:col-span-2">
           <h2 className="text-2xl font-semibold mb-3 text-teal-300">Portfolio</h2>
           <p className="text-gray-300 leading-relaxed">
             ตัวอย่างงานโปรเจกต์ที่ทำด้วย React, Flutter และ Node.js
@@ -172,7 +277,7 @@ export default function App() {
         </section>
       </main>
 
-      {/* Footer */}
+      {/* License */}
       <footer className="text-center py-8 mt-16 border-t border-purple-600 text-sm text-purple-300 px-4">
         © 2025 นพดล ยิ้ม - Resume Website
       </footer>
